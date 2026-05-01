@@ -1,5 +1,6 @@
 <div align="center">
 
+
 # 🎵 Music Structure Recognizer
 
 **Zero-Shot Classical Music Form Analysis via Form-NN + Viterbi Dynamic Programming**
@@ -111,24 +112,24 @@ The annotation uses **HSL dual-encoding** to convey both functional role and rel
 
 ### Hue → Functional Role
 
-| Color | Hue | Role | Typical Forms |
-|-------|-----|------|---------------|
-| 🔴 Red | 0° | Primary Theme, Exposition, Recapitulation, Refrain | Sonata, Ternary, Rondo |
-| 🌹 Rose | 15° | Variation | Theme & Variations |
-| 🟠 Orange | 30° | Transition, Bridge, Closing | Sonata, Rondo |
-| 🟡 Yellow | 60° | Introduction, Prelude | All forms |
-| 🟢 Green | 120° | Development | Sonata |
-| 🟣 Purple | 270° | Secondary Theme, Episode, Trio, Couplet | Sonata, Rondo, Minuet |
-| ⚫ Gray | 0 (sat=0) | Coda, Codetta, Ending | All forms |
+| Color    | Hue       | Role                                               | Typical Forms          |
+| -------- | --------- | -------------------------------------------------- | ---------------------- |
+| 🔴 Red    | 0°        | Primary Theme, Exposition, Recapitulation, Refrain | Sonata, Ternary, Rondo |
+| 🌹 Rose   | 15°       | Variation                                          | Theme & Variations     |
+| 🟠 Orange | 30°       | Transition, Bridge, Closing                        | Sonata, Rondo          |
+| 🟡 Yellow | 60°       | Introduction, Prelude                              | All forms              |
+| 🟢 Green  | 120°      | Development                                        | Sonata                 |
+| 🟣 Purple | 270°      | Secondary Theme, Episode, Trio, Couplet            | Sonata, Rondo, Minuet  |
+| ⚫ Gray   | 0 (sat=0) | Coda, Codetta, Ending                              | All forms              |
 
 ### Lightness → Relational Status
 
-| Lightness | Status | Meaning |
-|-----------|--------|---------|
-| Bright (0.78+) | Similar/Repetition | Thematic return or repetition |
-| Medium (0.68) | Primary statement | Main presentation |
-| Dim (0.58) | Contrast/Independent | Contrasting material |
-| Dark (0.40) | Coda/Ending | Concluding section |
+| Lightness      | Status               | Meaning                       |
+| -------------- | -------------------- | ----------------------------- |
+| Bright (0.78+) | Similar/Repetition   | Thematic return or repetition |
+| Medium (0.68)  | Primary statement    | Main presentation             |
+| Dim (0.58)     | Contrast/Independent | Contrasting material          |
+| Dark (0.40)    | Coda/Ending          | Concluding section            |
 
 ---
 
@@ -196,12 +197,12 @@ lightgbm
 
 **Output:**
 
-| Start Measure | End Measure | Label | Relation | Color | Confidence |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | 25 | Exposition | Similar/Repetition | Red (Bright) | 0.50 |
-| 26 | 35 | Development | Contrast/Independent | Green | 0.50 |
-| 36 | 50 | Recapitulation | Similar/Repetition | Red (Bright) | 0.50 |
-| 51 | 73 | Coda | Independent | Gray | 0.50 |
+| Start Measure | End Measure |     Label      |       Relation       |    Color     | Confidence |
+| :-----------: | :---------: | :------------: | :------------------: | :----------: | :--------: |
+|       1       |     25      |   Exposition   |  Similar/Repetition  | Red (Bright) |    0.50    |
+|      26       |     35      |  Development   | Contrast/Independent |    Green     |    0.50    |
+|      36       |     50      | Recapitulation |  Similar/Repetition  | Red (Bright) |    0.50    |
+|      51       |     73      |      Coda      |     Independent      |     Gray     |    0.50    |
 
 **Overall Form:** Sonata Form (Confidence: 0.94)
 
@@ -211,17 +212,18 @@ lightgbm
 
 ### Why Viterbi over MCTS?
 
-| Aspect | MCTS | Viterbi |
-|--------|------|---------|
-| **Determinism** | Stochastic (random rollouts) | Fully deterministic |
-| **Reproducibility** | Different results per run | Identical results per run |
-| **Time Complexity** | Unbounded (depends on simulations) | O(N × K²), < 0.5s |
-| **Optimality** | Approximate | Globally optimal path |
+| Aspect              | MCTS                                | Viterbi                     |
+| ------------------- | ----------------------------------- | --------------------------- |
+| **Determinism**     | Stochastic (random rollouts)        | Fully deterministic         |
+| **Reproducibility** | Different results per run           | Identical results per run   |
+| **Time Complexity** | Unbounded (depends on simulations)  | O(N × K²), < 0.5s           |
+| **Optimality**      | Approximate                         | Globally optimal path       |
 | **Rule Dependency** | May require hand-crafted heuristics | Pure mathematical smoothing |
 
 ### Form-NN Architecture
 
 Form-NN is a hybrid Neural Network + Decision Tree system:
+
 - **Form Analyzer:** TreeGrad (LightGBM) → predicts overall form type with probability distribution
 - **Phrase Analyzer:** Bi-LSTM feature extractor + Decision Tree classifier → predicts per-phrase labels with probability matrix
 
@@ -250,14 +252,14 @@ pip install -r requirements.txt
 
 ## 📜 Supported Form Types
 
-| Form | Sections | Example |
-|------|----------|---------|
-| **Sonata** | Exposition → Development → Recapitulation → Coda | Mozart K.545 |
-| **Ternary (ABA)** | A → B → A' → Coda | Chopin Nocturnes |
-| **Binary** | A → A' | Bach Inventions |
-| **Rondo** | Refrain → Couplet 1 → Refrain → Couplet 2 → Refrain → Coda | Beethoven Pathétique |
-| **Minuet & Trio** | Minuet → Trio → Minuet Da Capo | Haydn Symphonies |
-| **Theme & Variations** | Theme → Var.1 → Var.2 → Var.3 → ... | Mozart K.265 |
+| Form                   | Sections                                                   | Example              |
+| ---------------------- | ---------------------------------------------------------- | -------------------- |
+| **Sonata**             | Exposition → Development → Recapitulation → Coda           | Mozart K.545         |
+| **Ternary (ABA)**      | A → B → A' → Coda                                          | Chopin Nocturnes     |
+| **Binary**             | A → A'                                                     | Bach Inventions      |
+| **Rondo**              | Refrain → Couplet 1 → Refrain → Couplet 2 → Refrain → Coda | Beethoven Pathétique |
+| **Minuet & Trio**      | Minuet → Trio → Minuet Da Capo                             | Haydn Symphonies     |
+| **Theme & Variations** | Theme → Var.1 → Var.2 → Var.3 → ...                        | Mozart K.265         |
 
 ---
 
@@ -275,14 +277,17 @@ This project is licensed under the MIT License. The Form-NN pre-trained weights 
 
 <div align="center">
 
+
 *Built with ❤️ for music education and computational musicology*
 
 </div>
 
 ---
+
 ---
 
 <div align="center">
+
 
 # 🎵 音乐结构识别器
 
@@ -393,24 +398,24 @@ This project is licensed under the MIT License. The Form-NN pre-trained weights 
 
 ### 色相 → 功能角色
 
-| 颜色 | 色相 | 功能角色 | 典型曲式 |
-|------|------|---------|---------|
-| 🔴 红色 | 0° | 主题、呈示部、再现部、主部 | 奏鸣曲式、三部曲式、回旋曲式 |
-| 🌹 玫红 | 15° | 变奏 | 变奏曲式 |
-| 🟠 橙色 | 30° | 过渡、连接、收束 | 奏鸣曲式、回旋曲式 |
-| 🟡 黄色 | 60° | 引子、前奏 | 所有曲式 |
-| 🟢 绿色 | 120° | 展开部 | 奏鸣曲式 |
-| 🟣 紫色 | 270° | 副主题、插部、三声中部 | 奏鸣曲式、回旋曲式、小步舞曲 |
-| ⚫ 灰色 | 0 (饱和度=0) | 尾声、收束 | 所有曲式 |
+| 颜色   | 色相         | 功能角色                   | 典型曲式                     |
+| ------ | ------------ | -------------------------- | ---------------------------- |
+| 🔴 红色 | 0°           | 主题、呈示部、再现部、主部 | 奏鸣曲式、三部曲式、回旋曲式 |
+| 🌹 玫红 | 15°          | 变奏                       | 变奏曲式                     |
+| 🟠 橙色 | 30°          | 过渡、连接、收束           | 奏鸣曲式、回旋曲式           |
+| 🟡 黄色 | 60°          | 引子、前奏                 | 所有曲式                     |
+| 🟢 绿色 | 120°         | 展开部                     | 奏鸣曲式                     |
+| 🟣 紫色 | 270°         | 副主题、插部、三声中部     | 奏鸣曲式、回旋曲式、小步舞曲 |
+| ⚫ 灰色 | 0 (饱和度=0) | 尾声、收束                 | 所有曲式                     |
 
 ### 明度 → 关系状态
 
-| 明度 | 状态 | 含义 |
-|------|------|------|
+| 明度         | 状态      | 含义           |
+| ------------ | --------- | -------------- |
 | 亮色 (0.78+) | 相似/重复 | 主题回归或重复 |
-| 中亮 (0.68) | 主要陈述 | 基准呈现 |
-| 较暗 (0.58) | 对比/独立 | 对比性材料 |
-| 深暗 (0.40) | 尾声/收束 | 收束段落 |
+| 中亮 (0.68)  | 主要陈述  | 基准呈现       |
+| 较暗 (0.58)  | 对比/独立 | 对比性材料     |
+| 深暗 (0.40)  | 尾声/收束 | 收束段落       |
 
 ---
 
@@ -478,12 +483,12 @@ lightgbm
 
 **输出：**
 
-| 起始小节 | 结束小节 | 标签 | 关系 | 颜色 | 置信度 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | 25 | 呈示部 | 相似/重复 | 红色(亮) | 0.50 |
-| 26 | 35 | 展开部 | 对比/独立 | 绿色 | 0.50 |
-| 36 | 50 | 再现部 | 相似/重复 | 红色(亮) | 0.50 |
-| 51 | 73 | 尾声 | 独立 | 灰色 | 0.50 |
+| 起始小节 | 结束小节 |  标签  |   关系    |   颜色   | 置信度 |
+| :------: | :------: | :----: | :-------: | :------: | :----: |
+|    1     |    25    | 呈示部 | 相似/重复 | 红色(亮) |  0.50  |
+|    26    |    35    | 展开部 | 对比/独立 |   绿色   |  0.50  |
+|    36    |    50    | 再现部 | 相似/重复 | 红色(亮) |  0.50  |
+|    51    |    73    |  尾声  |   独立    |   灰色   |  0.50  |
 
 **整体曲式：** 奏鸣曲式（置信度：0.94）
 
@@ -493,17 +498,18 @@ lightgbm
 
 ### 为什么选择 Viterbi 而非 MCTS？
 
-| 维度 | MCTS | Viterbi |
-|------|------|---------|
-| **确定性** | 随机（随机模拟） | 完全确定性 |
-| **可复现性** | 每次运行结果不同 | 每次运行结果相同 |
+| 维度           | MCTS                     | Viterbi            |
+| -------------- | ------------------------ | ------------------ |
+| **确定性**     | 随机（随机模拟）         | 完全确定性         |
+| **可复现性**   | 每次运行结果不同         | 每次运行结果相同   |
 | **时间复杂度** | 无上界（取决于模拟次数） | O(N × K²)，< 0.5秒 |
-| **最优性** | 近似最优 | 全局最优路径 |
-| **规则依赖** | 可能需要手工启发式规则 | 纯数学平滑 |
+| **最优性**     | 近似最优                 | 全局最优路径       |
+| **规则依赖**   | 可能需要手工启发式规则   | 纯数学平滑         |
 
 ### Form-NN 架构
 
 Form-NN 是一个混合神经网络 + 决策树系统：
+
 - **曲式分析器：** TreeGrad (LightGBM) → 预测整体曲式类型及概率分布
 - **乐句分析器：** Bi-LSTM 特征提取器 + 决策树分类器 → 预测逐乐句标签及概率矩阵
 
@@ -532,14 +538,14 @@ pip install -r requirements.txt
 
 ## 📜 支持的曲式类型
 
-| 曲式 | 段落结构 | 示例 |
-|------|---------|------|
-| **奏鸣曲式** | 呈示部 → 展开部 → 再现部 → 尾声 | 莫扎特 K.545 |
-| **三部曲式 (ABA)** | A → B → A' → 尾声 | 肖邦夜曲 |
-| **二部曲式** | A → A' | 巴赫创意曲 |
-| **回旋曲式** | 主部 → 插部1 → 主部 → 插部2 → 主部 → 尾声 | 贝多芬悲怆 |
-| **小步舞曲** | 小步舞曲 → 三声中部 → 小步舞曲反复 | 海顿交响曲 |
-| **变奏曲式** | 主题 → 变奏1 → 变奏2 → 变奏3 → ... | 莫扎特 K.265 |
+| 曲式               | 段落结构                                  | 示例         |
+| ------------------ | ----------------------------------------- | ------------ |
+| **奏鸣曲式**       | 呈示部 → 展开部 → 再现部 → 尾声           | 莫扎特 K.545 |
+| **三部曲式 (ABA)** | A → B → A' → 尾声                         | 肖邦夜曲     |
+| **二部曲式**       | A → A'                                    | 巴赫创意曲   |
+| **回旋曲式**       | 主部 → 插部1 → 主部 → 插部2 → 主部 → 尾声 | 贝多芬悲怆   |
+| **小步舞曲**       | 小步舞曲 → 三声中部 → 小步舞曲反复        | 海顿交响曲   |
+| **变奏曲式**       | 主题 → 变奏1 → 变奏2 → 变奏3 → ...        | 莫扎特 K.265 |
 
 ---
 
@@ -556,6 +562,7 @@ pip install -r requirements.txt
 ---
 
 <div align="center">
+
 
 *用 ❤️ 为音乐教育与计算音乐学而构建*
 
