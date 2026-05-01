@@ -280,6 +280,19 @@ This project is licensed under the MIT License. The Form-NN pre-trained weights 
 </div>
 
 ---
+
+
+## ⚠️ Copyright Notice
+
+© 2026 Jeffrey Zhou. All rights reserved.
+
+This repository and its contents are protected by copyright law.  
+No part of this project may be copied, reproduced, modified, or distributed without prior written permission from the author.
+
+Commercial use is strictly prohibited.
+
+
+*Built with ❤️ for music education*
 ---
 
 <div align="center">
